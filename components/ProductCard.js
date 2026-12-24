@@ -11,7 +11,16 @@ export default function ProductCard({ product: p }) {
           {p.image ? <img src={p.image} alt="" loading="lazy" width="400" height="400" /> : <div className="ph" />}
           {!p.inStock && <span className="tag">Unavailable</span>}
         </div>
-        <h3>{p.name}</h3>
+        {/* Under the name: the scent it is inspired by, so shoppers can spot one they know, then who it is for and its size. */}
+        <h3>
+          {p.name}
+          {p.inspiredBy && <> <span className="inspired">Inspired by {p.inspiredBy}</span></>}
+        </h3>
+        {p.badges?.length > 0 && (
+          <p className="card-chips">
+            {p.badges.map((b) => <span key={b}>{b}</span>)}
+          </p>
+        )}
       </Link>
       <p className="price">{p.price}</p>
       {p.hasOptions && p.inStock ? (

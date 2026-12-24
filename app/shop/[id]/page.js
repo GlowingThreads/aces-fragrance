@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import site from "../../../site.config";
 import { getProduct, getRelated, getCollection, pathTo, productImages, scentProfile } from "../../../lib/ecwid";
+import { inspiredBy } from "../../../lib/inspired-by";
 import ProductBuy from "../../../components/ProductBuy";
 import ProductCard from "../../../components/ProductCard";
 import Gallery from "../../../components/Gallery";
@@ -37,6 +38,7 @@ export default async function Product({ params }) {
   const home = [p.defaultCategoryId, ...(p.categoryIds || [])].find((c) => collection.categories.some((k) => k.id === c));
   const trail = pathTo(collection.categories, home || 0);
   const images = productImages(p);
+  const inspired = inspiredBy(p.description);
   const price = p.defaultDisplayedPrice ?? p.price ?? 0;
 
   // Only what the buying panel needs is sent to the browser.
@@ -94,6 +96,7 @@ export default async function Product({ params }) {
           <p className="eyebrow">{trail.length > 0 ? trail.at(-1).name : site.name}</p>
           {/* Product names can be long, so they use the plain heading style, not the 3D lettering. */}
           <Title text={p.name} gold={false} />
+          {inspired && <p className="inspired-by">Inspired by <strong>{inspired}</strong></p>}
           <ProductBuy product={buy} currency={site.currency} />
           <ul className="assure">
             {site.address && <li><Icon name="pin" /><span>Also available in person at {site.address}</span></li>}

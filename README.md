@@ -39,4 +39,15 @@ under both. Each fragrance's audience comes from, in order:
 
 A fragrance with neither still shows under Everyone. The same value fills the "For" line on its product page.
 
+## Badges and "Inspired by"
+
+Each fragrance card shows, under its name, the scent it is inspired by and badges for who it is for and its size.
+All of it is read from Lightspeed:
+
+- **Inspired by**: a line such as `Inspired by Lattafa Khamrah, 2022` in the description, which must also have a
+  `Format:`, `Scent family:` or `Top notes:` line (`lib/inspired-by.js`).
+- **Men / Women / Unisex**: as described above.
+- **Size**: a `Size` attribute, else the first "100ml"-style size in the name or description, else the SKU list
+  in `lib/size.js`. A fragrance with none of these shows no size badge.
+
 Wording, contact details and hours live in `site.config.js`.
